@@ -177,8 +177,8 @@ number of steps.
 ## Citation
 
 If you use this code, please cite the paper above (`CITATION.cff` holds the details). The code is archived at
-Zenodo, https://doi.org/10.5281/zenodo.24056436, and the solved states and ageing histories at
-https://doi.org/10.5281/zenodo.24056434.
+Zenodo, https://doi.org/10.5281/zenodo.24056435, and the solved states and ageing histories at
+https://doi.org/10.5281/zenodo.24056433. Both links lead to the latest version.
 
 ## Licence
 
