@@ -8,7 +8,7 @@ The model is a steady two-dimensional electrified steam methane reformer tube (1
 diameter, ten wall heating zones) with resolved catalytic pellets, coupled to Ni sintering. Ageing is
 computed as a sequence of steady states: at each node of a time grid the reactor is solved with the
 current Ni field, and the Ni field is advanced to the next node with the sintering rates of that state.
-Equations and parameter values are given in Supplementary Note 1 and Extended Data Table 1 of the paper.
+Equations and parameter values are given in Note S1 and Table S1 of the Supplementary material of the paper.
 
 ## Install
 
@@ -52,12 +52,12 @@ under uniform heating at the baseline power and is used when none is given.
 | Ni field (`health`) | retained Ni surface area relative to the fresh catalyst, one value per axial cell and radial ring (1 = fresh) |
 | fixed power | the total power stays at the baseline of 3.52 kW, and the CH4 conversion falls as the catalyst ages |
 | constant production | at every node the power is set so that the CH4 conversion stays at that of the fresh bed |
-| frozen Ni field | the reactor is solved with a given Ni field and no further ageing; used to compare beds |
+| frozen Ni field | a Ni field held fixed: the reactor is solved with a given Ni field and no further ageing; used to compare beds |
 | aged and evenly aged bed | the Ni field after 871 h of uniform heating at fixed power, and a bed with the same mean Ni area (0.5) in every cell |
 | node | a time at which the reactor is solved. `esmr.TIMES_H` holds the 12 nodes from 0 to 871 h; at 871 h the uniformly heated bed has lost half of its Ni area |
 | J | gain of a heating profile q: the Ni fields after 871 h under q and under uniform heating are both solved under uniform heating at 3.52 kW, and J is the difference in CH4 conversion |
 | outlet approach to equilibrium | outlet gas temperature minus the temperature at which the outlet gas would be at equilibrium for steam reforming |
-| main and coarse grid | 40 axial cells, 6 radial rings and 12 pellet shells for all results of the paper; 10, 2 and 4 to screen heating profiles |
+| main, coarse and refined grids | 40 axial cells, 6 radial rings and 12 pellet shells for all results of the paper; 10, 2 and 4 to screen heating profiles; `ax2`, `rad2` and `sh2` double the axial cells, the radial rings or the pellet shells for the grid check |
 
 Units: CH4 conversion `X` in %, differences of conversion in percentage points (pp), temperatures in °C
 (names ending in `_C`) or K (`_K`), power in W (`_W`), time in model hours (`t_h`).
@@ -122,20 +122,30 @@ heated history (`runs/U`) and the constant-production runs (`runs/cp`) first.
 | history at every 5 % of Ni area (Fig. 1c) | `python scripts/run_history.py --profile uniform --area-steps --out runs/U_area` |
 | aged against evenly aged bed, restoring power (Fig. 1) | `python scripts/run_frozen_fields.py compare --aged runs/U/states/node11 --out runs/compare` |
 | reaction rates scaled by 0.5–16 (Figs 2 and 3) | `python scripts/run_frozen_fields.py activity --aged runs/U/states/node11 --out runs/activity` |
-| all Ni of one zone removed from the fresh bed (Fig. 2a,b, Extended Data Fig. 2a,b) | `python scripts/run_frozen_fields.py switch-off --out runs/switch_off` |
-| zone sensitivity of the conversion (Figs 2c and 3, Extended Data Fig. 2c) | `python scripts/run_frozen_fields.py zones --heating optimized --out runs/zones` |
-| outlet approach to equilibrium and its decay in the unheated tail (Figs 2, 3e and 5c, Extended Data Fig. 4) | `python scripts/outlet_metrics.py --tail-start 0.7 runs/S/states/node00` (any saved state; the states of `runs/cp` are listed in its `history.csv`) |
-| optimized heating profile (Fig. 3a, Supplementary Note 2) | `python scripts/run_profile_search.py search --out runs/search`, then `confirm` |
-| highest conversion of the fresh bed (Extended Data Fig. 3) | `python scripts/run_fresh_optimization.py --out runs/fresh --workers 4` |
+| all Ni of one zone removed from the fresh bed (Fig. 2a,b, Fig. S2a,b) | `python scripts/run_frozen_fields.py switch-off --out runs/switch_off` |
+| zone sensitivity of the conversion (Figs 2c and 3d, Fig. S2c) | `python scripts/run_frozen_fields.py zones --heating optimized --out runs/zones` |
+| outlet approach to equilibrium and its decay in the unheated tail (Figs 2, 3e and 5c, Fig. S4) | `python scripts/outlet_metrics.py --tail-start 0.7 runs/S/states/node00` (any saved state; the states of `runs/cp` are listed in its `history.csv`) |
+| optimized heating profile (Fig. 3a, Note S3) | `python scripts/run_profile_search.py search --out runs/search`, then `confirm` |
+| unheated tail alone: equal power in Z1–Z7 with the same tail, beside uniform and optimized heating (Fig. S7) | `python scripts/run_supplementary.py history`, then `python scripts/run_supplementary.py tail-alone` |
+| highest conversion of the fresh bed (Fig. S3) | `python scripts/run_fresh_optimization.py --out runs/fresh --workers 4` |
 | constant production to 20,628 h, run length and electricity (Fig. 4) | `python scripts/run_constant_production.py --out runs/cp --workers 2` |
 | aged beds at 55 combinations of CH4 feed and S/C (Fig. 5a,b) | `python scripts/run_operating_points.py --fixed-power runs/U --constant-production runs/cp --out runs/points --workers 4` |
 | heaters with 2, 3 or 5 sections (Fig. 5c) | `python scripts/run_heater_sections.py --constant-production runs/cp --out runs/sections --workers 4` |
-| profile re-optimized at every node (Extended Data Fig. 5) | `python scripts/run_reoptimization.py --constant-production runs/cp --out runs/reopt --workers 4` |
-| sensitivity tests (Extended Data Fig. 6) | `python scripts/run_sensitivity.py --out runs/sensitivity` |
-| industrial pressure and outlet temperature (Extended Data Table 3) | `python scripts/run_industrial.py --out runs/industrial` |
-| carbon affinity of the inlet gas (Supplementary Note 5) | `python scripts/carbon_screen.py --equilibrated-gas runs/U/states/node00` |
-| numerical checks (Supplementary Note 3) | `run_history.py --times half` or `double`, `--precision strict` or `finer`, `--grid coarse` |
-| reduced model for five reactions (Fig. 5d–f, Extended Data Table 2) | `python reduced_model/study.py runs/GENERIC_RESULTS.json` |
+| constant production with 0.2 m and 0.1 m unheated tails, and the tail rule tested on them (Fig. S8) | `python scripts/run_supplementary.py tail-0.2m` and `tail-0.1m`, then `python scripts/check_tail_rule.py` |
+| profile re-optimized at every node (Fig. S5) | `python scripts/run_reoptimization.py --constant-production runs/cp --out runs/reopt --workers 4` |
+| sensitivity tests, 17 variants (Fig. S6, Note S7) | `python scripts/run_sensitivity.py --out runs/sensitivity` |
+| variant S10, one activation energy for sintering, under optimized heating (Section 3.3) | after the sensitivity tests (`--only S10` is enough): `python scripts/run_s10_optimized.py` |
+| industrial pressure and outlet temperature under uniform heating, J and the activity scaling at 21 bar (Note S7) | `python scripts/run_industrial.py --out runs/industrial` |
+| Table S3: fresh, aged and evenly aged beds under uniform and optimized heating at the four industrial conditions and the baseline, with the decay length in the tail | `python scripts/run_table_s3.py march B A D` and `march C`, then `python scripts/run_table_s3.py frozen base B A D C` (prints the recomputed table next to the published one) |
+| carbon affinity of the inlet gas (Note S6, Table S5) | `python scripts/carbon_screen.py --equilibrated-gas runs/U/states/node00` |
+| numerical checks (Note S4) | `run_history.py --times half` or `double`, `--precision strict` or `finer`, `--grid coarse` |
+| refined grids with the Ni fields of the main grid (Note S4) | after `history`: `python scripts/run_supplementary.py grid ax2` (and `rad2`, `sh2`) |
+| reduced model for five reactions (Fig. 5d–f, Table S2) | `python reduced_model/study.py runs/GENERIC_RESULTS.json` |
+| Figs. S7 and S8 (needs matplotlib, openpyxl and the figure-data spreadsheet of the Supplementary material) | `python scripts/plot_figs_s7_s8.py s7 s8 path/to/figure_data.xlsx` |
+
+`run_supplementary.py` writes its states to `runs/supplementary`, `run_table_s3.py` to `runs/table_s3`, and the
+sensitivity tests to `runs/sensitivity`. The data record holds these folders. Unpacked in this folder, they let the
+scripts reuse the saved states and print or rewrite the summaries without solving again.
 
 ## Run time
 
@@ -143,11 +153,12 @@ One steady state on the main grid takes one to two minutes on one CPU core; the 
 also compiles the JAX code (about 40 s). Typical times with one process per job: a 12-node history to
 871 h 15–30 minutes, a constant-production history to 871 h 25–35 minutes, one sensitivity variant about
 45 minutes. The coarse grid of the profile search is much faster. The searches and the studies of Figs 4
-and 5 and Extended Data Figs 3 and 5 run several solves in parallel with `--workers`; for other jobs, run
+and 5 and Figs. S3 and S5 run several solves in parallel with `--workers`; for other jobs, run
 several scripts side by side. Each process needs about 1.5 GB of memory. In the runs behind the paper (a
 Linux compute node, several processes side by side), the search for the highest fresh conversion took about
 1.6 h, constant production to 20,628 h about 1.7 h per heating, one of the 55 operating points about
-35 minutes, one heater-section candidate 4–55 minutes and the re-optimized run about 4 hours.
+35 minutes, one heater-section candidate 4–55 minutes and the re-optimized run about 4 hours. The runs of Table S3
+take about 1 h with two processes side by side.
 
 ## Reproducibility
 
@@ -158,14 +169,16 @@ bitwise reproducible on one platform; across CPUs they agree to about 1e-12 in r
 
 A solve in which a pellet fails that check is not accepted, and the searches treat it as outside the
 limits. Whether a pellet passes can depend on the machine, so a search can take a slightly different path on
-another machine. In the fresh-bed search of Extended Data Fig. 3, one of the 535 solves failed in the run
+another machine. In the fresh-bed search of Fig. S3, one of the 535 solves failed in the run
 behind the paper and passes on the reference platform. With it, the search from the optimized profile takes
 two different steps, then returns to the path of the paper and ends at the same profile after the same
 number of steps.
 
 ## Citation
 
-If you use this code, please cite the paper above (`CITATION.cff` holds the details). This version is archived at Zenodo, https://doi.org/10.5281/zenodo.24056436, and the solved states and ageing histories at https://doi.org/10.5281/zenodo.24056434.
+If you use this code, please cite the paper above (`CITATION.cff` holds the details). The code is archived at
+Zenodo, https://doi.org/10.5281/zenodo.24056436, and the solved states and ageing histories at
+https://doi.org/10.5281/zenodo.24056434.
 
 ## Licence
 

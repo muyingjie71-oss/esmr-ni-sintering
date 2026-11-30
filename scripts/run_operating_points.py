@@ -102,7 +102,7 @@ def _job(f, SC, beds, folder, grid):
     try:
         r = run_point(f, SC, beds, Path(folder) / 'tasks' / task_id(f, SC), grid)
         r.update(failed=False)
-    except Exception as exc:  # noqa: BLE001  (recorded, the other combinations go on)
+    except Exception as exc:  # recorded, the other combinations go on
         r = dict(failed=True, error=repr(exc), traceback=traceback.format_exc(), point=dict(f=f, S_C=SC))
     r.update(id=task_id(f, SC), minutes=(time.time() - t0) / 60)
     write_json(out, r)

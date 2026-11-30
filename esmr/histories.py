@@ -23,7 +23,7 @@ LONG_TIMES_H = TIMES_H + [TIMES_H[-1] * (4 / 3) ** k for k in range(1, 12)]
 
 
 def half_step(times):
-    """The time grid with a node added halfway between every two nodes (time-step test, Supplementary Note 3)."""
+    """The time grid with a node added halfway between every two nodes (time-step test, Note S4)."""
     out = []
     for a, b in zip(times[:-1], times[1:]):
         out += [a, .5 * (a + b)]
@@ -31,7 +31,7 @@ def half_step(times):
 
 
 def double_step(times=TIMES_H):
-    """Nodes 0, 2, 4, 6, 8 and 11 of the 12-node grid, about twice the time step (time-step test, Supplementary Note 3)."""
+    """Nodes 0, 2, 4, 6, 8 and 11 of the 12-node grid, about twice the time step (time-step test, Note S4)."""
     return [times[i] for i in (0, 2, 4, 6, 8, 11)]
 
 
@@ -164,7 +164,7 @@ def power_for_conversion(q, health, target, P_start, seed, folder=None, tol=.002
         sub = None if folder is None else Path(folder) / f'iter{n + 1:02d}'
         try:
             s = solve_frozen(make_model(P, q, **model_kw), health, cur_seed, sub)
-        except Exception as exc:  # noqa: BLE001  (a failed solve ends the search, it is not a data point)
+        except Exception as exc:  # a failed solve ends the search, it is not a data point
             return dict(status='SOLVE_FAILED', error=repr(exc), P_W=None, points=pts, solves=n, tried=tried)
         X = s.summary['X']
         pts.append((P, X)); tried.append(s)

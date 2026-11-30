@@ -11,12 +11,12 @@ os.environ.setdefault('JAX_PLATFORM_NAME', os.environ.get('ESMR_DEVICE', 'cpu'))
 os.environ.setdefault('JAX_ENABLE_X64', 'true')
 os.environ.setdefault('XLA_PYTHON_CLIENT_PREALLOCATE', 'false')
 
-import jax  # noqa: E402
+import jax
 
 jax.config.update('jax_enable_x64', True)
 
-from .model import GRIDS, INITIAL_STATE, Model, State, is_complete, load_state, settings  # noqa: E402,F401
-from .sintering import SinteringLaw  # noqa: E402,F401
+from .model import GRIDS, INITIAL_STATE, Model, State, is_complete, load_state, settings
+from .sintering import SinteringLaw
 
 BASE_POWER_W = 3523.30386509845          # fixed power of the baseline, W
 UNIFORM = [0.1] * 10

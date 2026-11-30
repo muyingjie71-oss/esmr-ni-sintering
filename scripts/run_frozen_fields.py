@@ -1,11 +1,11 @@
-"""Tests on frozen Ni fields (Figs 1-3, Extended Data Fig. 2): the reactor is solved with a prescribed Ni field, without ageing.
+"""Tests on frozen Ni fields (Figs 1-3, Fig. S2): the reactor is solved with a prescribed Ni field, without ageing.
 
   compare   aged against evenly aged bed and fresh bed: conversion at fixed power, and the power and
             peak catalyst temperature at which each bed restores the fresh conversion (Fig. 1)
   activity  all reaction rates multiplied by a common factor, for the fresh, aged and evenly aged beds
             (Fig. 2 and the activity equivalence of Fig. 3)
   zones     zone sensitivity S_k = X(s_k + 0.05) - X(s_k - 0.05), per 10 % of the fresh Ni area of zone k
-  switch-off  all Ni of one zone removed from the fresh bed (Fig. 2a,b, Extended Data Fig. 2a,b): conversion
+  switch-off  all Ni of one zone removed from the fresh bed (Fig. 2a,b, Fig. S2a,b): conversion
             and gas temperature along the tube, outlet conversion lost, change of the CH4 converted in each zone.
             The model needs a positive Ni area, so the zone gets 1e-12 instead of 0; this changes the outlet
             conversion by less than 1e-10 % points from solves with the zone exactly inert
@@ -77,7 +77,7 @@ def activity(a):
                 res[name + '_X'] = s.summary['X']; res[name + '_outlet_C'] = s.summary['outlet_gas_C']
                 if name == 'uniform_fresh':
                     seed = s
-            except Exception as exc:  # noqa: BLE001
+            except Exception as exc:
                 res[name + '_error'] = repr(exc)[:200]
         rows.append(res); print(res, flush=True)
     write_csv(out / 'ACTIVITY.csv', rows)

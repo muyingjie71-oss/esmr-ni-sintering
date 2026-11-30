@@ -29,7 +29,8 @@ from .reactor import Evaluation, InvalidPhysics, Reactor, SteadyResult
 
 DATA = Path(__file__).resolve().parent / 'data'
 INITIAL_STATE = DATA / 'initial_state'                     # fresh bed, uniform heating, baseline power, main grid
-GRIDS = {'main': (40, 6, 12), 'coarse': (10, 2, 4)}       # axial cells, radial rings, pellet shells
+GRIDS = {'main': (40, 6, 12), 'coarse': (10, 2, 4),       # axial cells, radial rings, pellet shells
+         'ax2': (80, 6, 12), 'rad2': (40, 12, 12), 'sh2': (40, 6, 24)}   # refined grids for the grid check (Note S4)
 TEMPERATURE_DATA_RANGE_C = (483., 682.)                    # temperature range of the sintering data
 ACTIVE_PELLET_FRACTION = .25
 PELLET_TOLERANCE = 1e-9
@@ -50,6 +51,12 @@ def settings(grid='main', precision='main'):
         return dict(cell_W=.15, global_W=.5, axial_rtol_flow=.001, axial_atol_T_K=.05, max_iter=24)
     if precision not in ('main', 'strict', 'finer'):
         raise ValueError('precision must be main, strict or finer')
+    if grid != 'main':            # refined grids: the same relative cell tolerance as the main grid
+        nx, nr, _ = GRIDS[grid]
+        return dict(cell_W=(.005 if precision == 'main' else .001) * 240 / (nx * nr),
+                    global_W=.02 if precision == 'main' else .004,
+                    axial_rtol_flow=.00005 if precision == 'finer' else .0005,
+                    axial_atol_T_K=.002 if precision == 'finer' else .02, max_iter=40)
     return dict(cell_W=.005 if precision == 'main' else .001,
                 global_W=.02 if precision == 'main' else .004,
                 axial_rtol_flow=.00005 if precision == 'finer' else .0005,
@@ -196,7 +203,7 @@ class Model:
         r = self.reactor
         if not seed.steady.converged:
             raise ValueError('the initial guess must be a converged state')
-        if self.grid == 'coarse':
+        if self.grid == 'coarse' or list(seed.conditions['grid']) != [self.nx, self.nr, self.shells]:
             return self._seed_interpolated(seed)
         c = seed.conditions
         if list(c['grid']) != [self.nx, self.nr, self.shells]:

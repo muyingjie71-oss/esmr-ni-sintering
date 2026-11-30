@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "esmr-ni-sintering"
-version = "1.0.0"
+version = "1.1.0"
 description = "Electrified steam methane reformer tube with Ni sintering: reactor model, ageing and optimization scripts"
 readme = "README.md"
 license = {text = "MIT"}

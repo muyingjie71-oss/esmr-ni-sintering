@@ -1,4 +1,4 @@
-"""Search for the heating profile that maximizes J (Fig. 3a, Supplementary Note 2).
+"""Search for the heating profile that maximizes J (Fig. 3a, Note S3).
 
 J(q) = X_U(s_q) - X_U(s_U): both Ni fields aged 871 h at fixed power, then solved under uniform heating.
 At every node of the history of q, the hottest pellet shell and the hottest wall point may not exceed
@@ -50,7 +50,7 @@ def evaluate(job):
     try:
         res, _ = evaluate_profile(job['q'], job['baseline'], folder, grid=job['grid'])
         res.update(id=job['id'], failed=False)
-    except Exception as exc:  # noqa: BLE001  (recorded as a failed evaluation, never as infeasible physics)
+    except Exception as exc:  # recorded as a failed evaluation, never as infeasible physics
         res = dict(id=job['id'], q=job['q'], failed=True, feasible=False, J=None, nodes=0, dp=[], dw=[], failure=repr(exc))
     res['elapsed_s'] = time.time() - t0
     write_json(folder / 'RESULT.json', res)

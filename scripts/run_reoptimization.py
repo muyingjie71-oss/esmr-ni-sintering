@@ -1,4 +1,4 @@
-"""Heating profile re-optimized at every node of a constant-production run (Extended Data Fig. 5).
+"""Heating profile re-optimized at every node of a constant-production run (Fig. S5).
 
     python scripts/run_constant_production.py --times standard --out runs/cp         # limits: uniform heating
     python scripts/run_reoptimization.py --constant-production runs/cp --out runs/reopt --workers 4
@@ -55,7 +55,7 @@ def solve_candidate(q, P, health, seed, folder, grid):
         m = s.summary
         return dict(q=list(q), P=P, X=m['X'], Tmax=m['particle_Tmax_C'], Tmin=m['particle_Tmin_C'], wall=m['wall_max_C'],
                     folder=str(folder), ok=True, sec=time.time() - t)
-    except Exception as e:  # noqa: BLE001  (an unsolved candidate is not admissible)
+    except Exception as e:  # an unsolved candidate is not admissible
         return dict(q=list(q), P=P, ok=False, error=repr(e)[:300], traceback=traceback.format_exc()[-1500:], sec=time.time() - t)
 
 

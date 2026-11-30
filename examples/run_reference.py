@@ -15,8 +15,8 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-import esmr  # noqa: E402
-from esmr.histories import history_fixed_power, make_model  # noqa: E402
+import esmr
+from esmr.histories import history_fixed_power, make_model
 
 KEYS = ('X', 'P_W', 'particle_Tmax_C', 'particle_Tmean_C', 'wall_max_C', 'mean_Ni_pct')
 

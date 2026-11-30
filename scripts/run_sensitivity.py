@@ -1,4 +1,4 @@
-"""Sensitivity tests of Extended Data Fig. 6: the main comparisons repeated with one model change at a time.
+"""Sensitivity tests of Fig. S6: the main comparisons repeated with one model change at a time.
 
 For each variant:
  1. time to 50 % bed-averaged Ni loss under uniform heating at 3.52 kW (geometric probe clock,
@@ -10,7 +10,7 @@ For each variant:
     area: conversion lost at fixed power, and peak catalyst temperature rise at the power that restores
     the fresh conversion, both relative to the fresh bed of the same variant.
 
-  python scripts/run_sensitivity.py --out runs/sensitivity              # all 17 (S0 is the baseline)
+  python scripts/run_sensitivity.py --out runs/sensitivity              # all 18 (S0 is the baseline)
   python scripts/run_sensitivity.py --out runs/sensitivity --only S9 H3
 Results: <out>/<id>/result.json and <out>/SENSITIVITY.csv.
 """
@@ -49,6 +49,7 @@ VARIANTS = [
     ('H5', 'gas-solid coefficient x0.7', {'transport': {'hgs': 0.7}}),
     ('K1', 'all reaction rates x0.5', {'sintering': {'activity_reference': 0.5}}),
     ('K2', 'all reaction rates x2', {'sintering': {'activity_reference': 2.0}}),
+    ('S10', 'single activation energy 142 kJ/mol at all temperatures', {'sintering': {'fit': 'published_slopes', 'T_switch_C': 2000.0}}),
 ]
 PROBE = [0.] + list(np.geomspace(esmr.TIMES_H[1], esmr.TIMES_H[1] * 1e5, 21))     # 0.87 h ... 87,122 h
 

@@ -1,4 +1,4 @@
-"""Heating profile for the highest conversion of the fresh bed (Extended Data Fig. 3).
+"""Heating profile for the highest conversion of the fresh bed (Fig. S3).
 
     python scripts/run_fresh_optimization.py --out runs/fresh --workers 4
 
@@ -63,7 +63,7 @@ def solve_fresh(q, folder, grid='main'):
         s = H.solve_frozen(H.make_model(esmr.BASE_POWER_W, q, grid=grid), np.ones(esmr.GRIDS[grid][:2]), None, Path(folder)).summary
         return dict(q=list(map(float, q)), X=s['X'], Tmax=s['particle_Tmax_C'], Tmin=s['particle_Tmin_C'], wall=s['wall_max_C'],
                     ok=True, sec=time.time() - t, folder=str(folder))
-    except Exception as e:  # noqa: BLE001  (an unsolved profile is not admissible)
+    except Exception as e:  # an unsolved profile is not admissible
         return dict(q=list(map(float, q)), X=None, ok=False, error=repr(e)[:300], traceback=traceback.format_exc()[-1200:],
                     sec=time.time() - t)
 
@@ -154,7 +154,7 @@ def age(label, q, folder, grid='main'):
     try:
         r, _ = H.evaluate_profile(q, read_json(DATA / f'uniform_history_{grid}.json'), folder, grid=grid)
         r.update(failed=False)
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         r = dict(q=list(q), failed=True, feasible=False, J=None, error=repr(exc)[:300])
     r.update(label=label)
     write_json(done, r)

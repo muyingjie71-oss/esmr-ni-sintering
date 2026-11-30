@@ -74,7 +74,7 @@ def run_candidate(n, label, q, folder, grid, times=esmr.TIMES_H, utest=True):
         r, _ = H.evaluate_profile([float(v) for v in q], read_json(DATA / f'uniform_history_{grid}.json'), folder, grid=grid,
                                   times=times, utest=utest)
         r.update(failed=False)
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         r = dict(q=[float(v) for v in q], failed=True, feasible=False, J=None, error=repr(exc), traceback=traceback.format_exc())
     r.update(sections=n, label=label, minutes=(time.time() - t0) / 60)
     write_json(done, r)

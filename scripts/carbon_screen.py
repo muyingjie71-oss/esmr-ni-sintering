@@ -1,4 +1,4 @@
-"""Thermodynamic carbon screen of saved states (Supplementary Note 5): methane cracking to graphite.
+"""Thermodynamic carbon screen of saved states (Note S6): methane cracking to graphite.
 
 a_C = p_CH4 / (Kf(T) p_H2^2), with Kf of C(gr) + 2 H2 = CH4 from NIST-JANAF (log10 Kf interpolated
 linearly in 1/T). Gas: bulk gas of each axial cell (mean of its two edges); catalyst temperature: the

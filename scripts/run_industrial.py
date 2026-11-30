@@ -1,4 +1,5 @@
-"""Main comparisons at industrial pressure and outlet temperature (Extended Data Table 3).
+"""Main comparisons at industrial pressure and outlet temperature (Note S7). Table S3, which also solves the aged and
+evenly aged beds under optimized heating, comes from run_table_s3.py.
 
 Only steady states are solved; the Ni fields are those aged at the baseline (6 bar, 3.52 kW, 871 h), so
 the sintering law is not used above 682 C. Inlet 550 C, S/C 2.96, H2/CH4 0.04 as in the baseline.
@@ -68,7 +69,7 @@ def approach(state):
     X = 100.0 * (1 - F[0] / Fin[0])
     try:
         Xeq = x_equilibrium(Fin, T, P)
-    except Exception:  # noqa: BLE001
+    except Exception:
         Xeq = float('nan')
     return dict(outlet_gas_C=float(T - 273.15), T_eq_C=float(Teq - 273.15), approach_K=float(T - Teq), p_out_bar=float(P),
                 X_eq_at_outlet_pct=Xeq, gap_to_equilibrium_pp=Xeq - X)
@@ -94,7 +95,7 @@ def march_T(q, f, T_target, P_start, seed, d, tag, Pin, L, health=None, slope0=0
         folder = Path(d) / f'it{n:02d}'; n += 1
         try:
             st, s = solve(q, P, f, health, cur, folder, Pin, L)
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             log(f'  {tag}: solve failed at P = {P:.1f} W ({exc!r}); halving the step')
             if not pts or halvings >= 4:
                 raise
@@ -119,7 +120,7 @@ def frozen_set(cond, P, f, Pin, L, seed, nat, s50, d):
     out = {}
     try:
         _, out['S_fresh'] = solve(QS, P, f, None, seed, d / 'S_fresh', Pin, L)
-    except Exception as exc:  # noqa: BLE001  continue through a 50/50 blend of the two profiles
+    except Exception as exc:  # continue through a 50/50 blend of the two profiles
         log(f'{cond}: optimized fresh bed failed directly ({exc!r}); continuing through a 50/50 blend')
         blend = np.maximum(.5 * np.asarray(U) + .5 * np.asarray(QS), 0.); blend = (blend / blend.sum()).tolist()
         sb, _ = solve(blend, P, f, None, seed, d / 'S_blend50', Pin, L)
