@@ -2,7 +2,7 @@
 
 Reactor model, ageing and optimization scripts for
 
-> C. Liu, Y. Mu, H. Wang. *Stopping the heating before the outlet makes electrified reformers tolerant of catalyst ageing.*
+> C. Liu, G. Li, Y. Mu, H. Wang. *Stopping the heating before the outlet makes electrified reformers tolerant of catalyst ageing.*
 
 The model is a steady two-dimensional electrified steam methane reformer tube (1 m, 30 mm inner
 diameter, ten wall heating zones) with resolved catalytic pellets, coupled to Ni sintering. Ageing is

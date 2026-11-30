@@ -11,6 +11,9 @@ authors:
   - family-names: Liu
     given-names: Congchao
     affiliation: "East China University of Science and Technology"
+  - family-names: Li
+    given-names: Gen
+    affiliation: "East China University of Science and Technology"
   - family-names: Mu
     given-names: Yingjie
     affiliation: "Meiji University"
@@ -23,6 +26,8 @@ preferred-citation:
   authors:
     - family-names: Liu
       given-names: Congchao
+    - family-names: Li
+      given-names: Gen
     - family-names: Mu
       given-names: Yingjie
     - family-names: Wang
