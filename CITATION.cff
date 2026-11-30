@@ -17,6 +17,9 @@ authors:
   - family-names: Mu
     given-names: Yingjie
     affiliation: "Meiji University"
+  - family-names: Wang
+    given-names: Hongshuo
+    affiliation: "East China University of Science and Technology"
   - family-names: Peng
     given-names: Weilong
     affiliation: "East China University of Science and Technology"
@@ -30,5 +33,7 @@ preferred-citation:
       given-names: Gen
     - family-names: Mu
       given-names: Yingjie
+    - family-names: Wang
+      given-names: Hongshuo
     - family-names: Peng
       given-names: Weilong
